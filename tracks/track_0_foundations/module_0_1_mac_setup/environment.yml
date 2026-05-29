@@ -1,0 +1,56 @@
+# ============================================================================
+# environment.yml  —  conda environment for Module 0.1 (Mac M5 Max setup)
+# ----------------------------------------------------------------------------
+# This file is the reproducibility contract (Conventions §1). Anyone — including
+# future-you on a clean machine — can recreate this exact environment with:
+#
+#     conda env create -f environment.yml
+#     conda activate ai-learning-lab-module-0-1
+#
+# WHY conda-forge: on Apple Silicon (arm64), conda-forge has far better coverage
+# of pre-compiled arm64 packages ("wheels") for scientific Python than the
+# default Anaconda channel. Listing it first makes conda prefer it.
+#
+# WHY pinned versions: "latest" is not reproducible — it means something
+# different every day. Pinning to exact versions means this environment is the
+# same in six months as it is today.
+#
+# NOTE ON VERSIONS: the pins below are sensible, recent defaults. During the
+# Worker run, confirm each is currently installable on the operator's machine
+# (e.g. `conda search -c conda-forge python=3.12`) and bump the patch number if
+# conda reports a newer patch within the same minor line. Treat the MINOR
+# versions (3.12, etc.) as the contract; patch drift is fine to update.
+# ============================================================================
+
+name: ai-learning-lab-module-0-1
+
+channels:
+  - conda-forge      # listed first => preferred (critical on Apple Silicon)
+
+dependencies:
+  # --- Core Python -----------------------------------------------------------
+  - python=3.12         # 3.12+ required by the project; stable, broad support
+
+  # --- Scientific stack (installed from conda-forge for arm64 coverage) ------
+  - numpy=1.26
+  - pandas=2.2
+
+  # --- Notebook tooling (so VS Code's Jupyter integration has a kernel) ------
+  - jupyter
+  - ipykernel
+
+  # --- Pip-only packages ------------------------------------------------------
+  # PyTorch and MLX and the Ollama client are installed via pip because their
+  # Mac/MPS builds are most reliably obtained that way. pip operates INSIDE this
+  # conda env, so these stay isolated to it.
+  - pip
+  - pip:
+      # PyTorch with the Apple-Silicon (MPS) backend. The plain `torch` wheel on
+      # macOS arm64 includes MPS support — there is no separate CUDA build on Mac.
+      - torch==2.5.1
+      # MLX: Apple's native ML framework, tuned for unified memory on Apple Silicon.
+      - mlx==0.21.0
+      # Official Python client for talking to the local Ollama inference server.
+      - ollama==0.4.4
+      # Used by inventory.py to probe the local Ollama HTTP API.
+      - requests==2.32.3

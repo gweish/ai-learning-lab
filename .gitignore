@@ -1,0 +1,82 @@
+# ============================================================================
+# .gitignore for ai-learning-lab
+# ----------------------------------------------------------------------------
+# Each block below explains WHAT it blocks and WHY, so this file doubles as a
+# teaching artifact. A .gitignore tells Git which files to never track. Things
+# listed here will not show up in `git status`, cannot be added by accident,
+# and will never be pushed to GitHub.
+# ============================================================================
+
+# --- macOS system pollution -------------------------------------------------
+# Finder drops these hidden metadata files into every folder you open. They are
+# noise and must never reach a public repo.
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Secrets (NON-NEGOTIABLE) -----------------------------------------------
+# .env holds API keys, tokens, passwords. Committing one — even once, even to a
+# private repo — is a security incident, because Git history is forever.
+# Project Instructions §4.2 and §4.10: .env is ALWAYS gitignored.
+.env
+.env.*
+*.key
+*.pem
+
+# --- Python bytecode & caches -----------------------------------------------
+# Python compiles .py files into .pyc bytecode inside __pycache__/ dirs to run
+# faster. These are machine-generated, regenerated automatically, and never
+# belong in version control.
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Jupyter -----------------------------------------------------------------
+# .ipynb_checkpoints/ is Jupyter's autosave scratch directory. It duplicates
+# your notebooks and creates merge noise.
+.ipynb_checkpoints/
+
+# --- Virtual environments ----------------------------------------------------
+# Environments are reproducible from environment.yml / requirements.txt
+# (the reproducibility invariant, §4.6). The actual env directories are large,
+# machine-specific, and must never be committed.
+.venv/
+venv/
+env/
+ENV/
+
+# --- Editor / IDE ------------------------------------------------------------
+# .vscode/ holds personal editor settings (interpreter path, window layout).
+# These are per-machine and per-person. Operator may choose to commit a SHARED
+# subset later (e.g. .vscode/extensions.json); for now, ignore the whole dir.
+.vscode/
+.idea/
+*.swp
+
+# --- Large ML artifacts ------------------------------------------------------
+# Models and datasets are large binaries. Per §4.2 they are gitignored unless
+# small enough to fit; anything over ~50 MB belongs in git-lfs or external
+# storage, downloaded by a script with a checksum (§4.10), never committed raw.
+models/
+data/
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# --- Test / tooling caches ---------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Logs & temp -------------------------------------------------------------
+*.log
+.tmp/
+tmp/
